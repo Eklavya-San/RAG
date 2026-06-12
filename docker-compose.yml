@@ -1,0 +1,38 @@
+services:
+  qdrant:
+    image: qdrant/qdrant:latest
+    container_name: qdrant
+    ports:
+      - "6333:6333"
+      - "6334:6334"
+    volumes:
+      - ./qdrant_storage:/qdrant/storage
+    environment:
+      - QDRANT__SERVICE__GRPC_PORT=6334
+      - QDRANT__SERVICE__HTTP_PORT=6333
+      - QDRANT_HOST=qdrant
+    stop_signal: SIGINT
+    stop_grace_period: 1m  # Give it 60 seconds to save data
+    restart: always
+    networks:
+      - ainet
+
+  # mw-ai-llm:
+  #   image: docker.machinewiseapp.in/machinewise/ai-llm:${VERSION}
+  #   container_name: mw-ai-llm
+  #   env_file:
+  #     - .env
+  #   ports:
+  #     - "${PORT}:${PORT}"
+  #   volumes:
+  #     - ./logs:/logs
+  #     - ./storage/manuals:/app/storage/manuals
+  #     - ./Data:/app/Data
+  #     - ./user-manual.pdf:/app/user-manual.pdf
+  #   restart: always
+  #   networks:
+  #     - ainet
+
+networks:
+  ainet:
+    driver: bridge
